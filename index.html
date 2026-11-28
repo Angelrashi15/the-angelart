@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Angelart | Handmade with Love</title>
+<style>
+:root {
+  --cream:#faf6ef;
+  --brown:#594331;
+  --gold:#b38b55;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--cream);color:var(--brown);
+  font-family:Georgia,serif;
+}
+header{
+  padding:20px 6%;display:flex;justify-content:space-between;
+  align-items:center;background:#fffaf3;position:sticky;top:0;z-index:5;
+  border-bottom:1px solid #eadfce;
+}
+.logo{font-size:25px;letter-spacing:3px;font-weight:bold}
+.logo small{display:block;font:10px Arial;letter-spacing:4px;text-align:center;margin-top:5px}
+button{cursor:pointer;border:0}
+.cart-btn,.primary{
+  background:var(--brown);color:white;padding:12px 20px;
+  border-radius:4px;font-size:14px;
+}
+.hero{
+  min-height:440px;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:65px 20px;
+  background:linear-gradient(#39271955,#39271955),
+  url('https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=1600') center/cover;
+  color:white;
+}
+.hero h1{font-size:clamp(38px,7vw,65px);margin:10px}
+.hero p{font:15px Arial;letter-spacing:2px}
+.hero button{background:#f7ead8;color:#594331;padding:15px 30px;margin-top:20px}
+section{padding:55px 6%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:32px}
+.heading p{font:14px Arial;color:#917d68}
+.categories,.products{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px
+}
+.category,.product{
+ background:white;border:1px solid #eee4d8;overflow:hidden;
+}
+.category img,.product img{width:100%;height:220px;object-fit:cover}
+.category{text-align:center}
+.category h3{padding:10px}
+.product-info{padding:16px}
+.product-info h3{margin:0 0 9px;font-size:18px}
+.price{font: bold 17px Arial;color:#9b7042}
+.product button{width:100%;margin-top:12px}
+.about{text-align:center;background:#f0e6d8;line-height:1.8}
+footer{text-align:center;background:#493729;color:white;padding:35px 15px}
+footer a{color:#f1d5a8}
+.overlay{
+ display:none;position:fixed;inset:0;background:#0008;z-index:10;
+}
+.drawer{
+ position:absolute;right:0;top:0;height:100%;width:min(420px,100%);
+ background:white;padding:25px;overflow:auto;
+}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.cart-item{border-bottom:1px solid #eee;padding:15px 0;font:14px Arial}
+.cart-item button{padding:5px 10px;margin:5px;background:#eee}
+input{padding:12px;width:100%;margin:7px 0;border:1px solid #ddd}
+.empty{text-align:center;padding:30px}
+@media(max-width:600px){
+ header{padding:15px 4%}.logo{font-size:19px}
+ section{padding:40px 5%}
+ .categories,.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .category img,.product img{height:160px}
+ .product-info{padding:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">THE ANGELART<small>HANDMADE WITH LOVE</small></div>
+ <button class="cart-btn" onclick="openCart()">🛍 Cart (<span id="count">0</span>)</button>
+</header>
+
+<div class="hero">
+ <div>
+  <p>UNIQUE • CREATIVE • HANDCRAFTED</p>
+  <h1>Made with Love,<br>Made for You.</h1>
+  <p>Discover the beauty of handmade creations.</p>
+  <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button>
+ </div>
+</div>
+
+<section>
+ <div class="heading">
+  <h2>Explore Our Collections</h2>
+  <p>Little things, made with a lot of love.</p>
+ </div>
+ <div class="categories">
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=600" alt="Handmade pottery">
+   <h3>Home Decor</h3>
+  </div>
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=600" alt="Handmade candles">
+   <h3>Handmade Candles</h3>
+  </div>
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600" alt="Jewellery">
+   <h3>Jewellery</h3>
+  </div>
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600" alt="Gift collection">
+   <h3>Handmade Gifts</h3>
+  </div>
+ </div>
+</section>
+
+<section id="shop">
+ <div class="heading">
+  <h2>Our Lovely Products</h2>
+  <p>Handpicked creations, crafted with care.</p>
+ </div>
+ <div class="products" id="products"></div>
+</section>
+
+<section class="about">
+ <h2>Our Story</h2>
+ <p>Welcome to The Angelart – a little world of handmade happiness.
+ Every creation is made with love, creativity and attention to detail.
+ We believe that handmade products carry a special feeling that
+ makes every moment more beautiful.</p>
+ <h3>Thank you for supporting handmade ❤️</h3>
+</section>
+
+<footer>
+ <h2>THE ANGELART</h2>
+ <p>Handmade with Love, Made to Be Yours.</p>
+ <p>For orders & enquiries</p>
+ <a href="https://wa.me/919821204835">Chat with us on WhatsApp</a>
+ <p>© 2026 The Angelart. All Rights Reserved.</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
+ <div class="drawer">
+  <div class="drawer-head">
+   <h2>Your Shopping Bag</h2>
+   <button onclick="closeCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <h3 id="total">Total: ₹0</h3>
+  <input id="customerName" placeholder="Your Name">
+  <input id="customerAddress" placeholder="Delivery Address">
+  <input id="customerCity" placeholder="City and PIN Code">
+  <input id="customerNote" placeholder="Special instructions (optional)">
+  <button class="primary" style="width:100%;margin-top:12px" onclick="checkout()">
+   ORDER ON WHATSAPP
+  </button>
+ </div>
+</div>
+
+<script>
+const products=[
+ {id:1,name:"Handmade Ceramic Art",price:499,category:"Home Decor",img:"https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=600"},
+ {id:2,name:"Aromatic Handmade Candle",price:299,category:"Candles",img:"https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=600"},
+ {id:3,name:"Elegant Handmade Jewellery",price:399,category:"Jewellery",img:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600"},
+ {id:4,name:"Special Handmade Gift",price:599,category:"Gifts",img:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600"}
+];
+let cart=[];
+
+function renderProducts(){
+ document.getElementById('products').innerHTML=products.map(p=>`
+ <div class="product">
+ <img src="${p.img}" alt="${p.name}">
+ <div class="product-info">
+ <h3>${p.name}</h3>
+ <div class="price">₹${p.price}</div>
+ <button class="primary" onclick="add(${p.id})">ADD TO CART +</button>
+ </div></div>`).join('');
+}
+function add(id){
+ let item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({...products.find(x=>x.id===id),qty:1});
+ updateCart();
+}
+function updateCart(){
+ document.getElementById('count').textContent=cart.reduce((s,p)=>s+p.qty,0);
+ document.getElementById('cartItems').innerHTML=cart.length?
+ cart.map(p=>`<div class="cart-item">
+ <b>${p.name}</b><br>₹${p.price} × ${p.qty}
+ <button onclick="change(${p.id},-1)">−</button>
+ <button onclick="change(${p.id},1)">+</button>
+ </div>`).join(''):'<div class="empty">Your bag is empty ❤️</div>';
+ document.getElementById('total').textContent='Total: ₹'+cart.reduce((s,p)=>s+p.price*p.qty,0);
+}
+function change(id,n){
+ let p=cart.find(x=>x.id===id);
+ if(!p)return;
+ p.qty+=n;
+ if(p.qty<=0)cart=cart.filter(x=>x.id!==id);
+ updateCart();
+}
+function openCart(){
+ document.getElementById('overlay').style.display='block';
+}
+function closeCart(){
+ document.getElementById('overlay').style.display='none';
+}
+function checkout(){
+ if(!cart.length){alert('Please add products to your cart first.');return}
+ let name=document.getElementById('customerName').value.trim();
+ let address=document.getElementById('customerAddress').value.trim();
+ let city=document.getElementById('customerCity').value.trim();
+ let note=document.getElementById('customerNote').value.trim();
+ if(!name||!address||!city){
+  alert('Please enter your name, delivery address and city/PIN code.');
+  return;
+ }
+ let total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ let message=`Hello The Angelart! I would like to place an order.\n\nName: ${name}\nAddress: ${address}\nCity/PIN: ${city}\n\nORDER DETAILS:\n`;
+ cart.forEach(p=>message+=`${p.name} x ${p.qty} = Rs.${p.price*p.qty}\n`);
+ message+=`\nTotal: Rs.${total}\n`;
+ if(note)message+=`Special instructions: ${note}\n`;
+ message+='\nPlease confirm availability and delivery charges. Thank you!';
+ window.open('https://wa.me/919821204835?text='+encodeURIComponent(message),'_blank');
+}
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
